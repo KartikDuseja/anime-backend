@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const reviewController = require('../controllers/reviewController');
+const { protect } = require('../middleware/authMiddleware');
+
+// Public Route
+router.get('/:animeId', reviewController.getReviewsByAnime);
+
+// Protected Routes (Require Login)
+router.post('/', protect, reviewController.addReview);
+router.delete('/:id', protect, reviewController.deleteReview);
+
+module.exports = router;
